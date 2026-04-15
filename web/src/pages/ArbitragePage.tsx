@@ -1046,10 +1046,10 @@ export default function ArbitragePage() {
             }}
           />
           <span className={B} style={{ color: "var(--accent-teal)", fontSize: 11 }}>
-            AI composing multi-layer strategies
+            Multi-chain strategy explorer (demo)
           </span>
           <span className={B} style={{ color: "var(--text-muted)", fontSize: 10 }}>
-            CCTP auto-bridges USDC to any chain &middot; Risk-adjusted sizing &middot; Funding rate analysis
+            Browse example arb and yield setups across launch chains
           </span>
           <div style={{ flex: 1 }} />
           <span className={V} style={{ color: "var(--text-secondary)", fontSize: 10 }}>
@@ -1088,7 +1088,7 @@ export default function ArbitragePage() {
             />
           </div>
           <span className={B} style={{ color: "var(--text-muted)", fontSize: 10 }}>
-            How much USDC to allocate &middot; CCTP bridges to any chain automatically
+            Example allocation field (demo only)
           </span>
         </div>
       )}
@@ -1172,11 +1172,11 @@ export default function ArbitragePage() {
               {/* Yield hunting description */}
               <div style={{ padding: "10px 14px", marginBottom: 10, background: "rgba(255,255,255,0.015)", borderRadius: 6, border: "1px solid rgba(255,255,255,0.04)" }}>
                 <div className="flex items-center gap-2" style={{ marginBottom: 4 }}>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: "#c8cad0" }}>AI Yield Hunting via CCTP</span>
-                  <span style={{ fontSize: 9, color: "#3e4352", padding: "1px 6px", background: "rgba(255,255,255,0.03)", borderRadius: 3, border: "1px solid rgba(255,255,255,0.05)" }}>Zero bridge fees</span>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: "#c8cad0" }}>Yield opportunities</span>
+                  <span style={{ fontSize: 9, color: "#3e4352", padding: "1px 6px", background: "rgba(255,255,255,0.03)", borderRadius: 3, border: "1px solid rgba(255,255,255,0.05)" }}>Demo view</span>
                 </div>
                 <span style={{ fontSize: 10, color: "#6b7080", lineHeight: 1.5 }}>
-                  The agent hunts for the highest risk-adjusted yields across chains, entering and exiting positions quickly via CCTP. Capital is never idle — it flows to the best opportunity automatically.
+                  Example yield opportunities across Krait&apos;s launch chains. This view is read-only in the public demo.
                 </span>
               </div>
 
@@ -1310,29 +1310,13 @@ export default function ArbitragePage() {
                   onToggle={() => toggleExpand(s.id)}
                   userCapital={stratCapital}
                   executing={executingStrategy === s.id}
-                  onExecute={async (id) => {
-                    setExecutingStrategy(id);
-                    try {
-                      const res = await fetch(`${((import.meta.env.VITE_API_URL as string | undefined) ?? "")}/api/strategies/${id}/start`, {
-                        method: "POST",
-                        headers: { ...(localStorage.getItem("krait_token") ? { Authorization: `Bearer ${localStorage.getItem("krait_token")}` } : {}) },
-                      });
-                      if (res.ok) {
-                        const strats = await fetchStrategies();
-                        if (strats.length > 0) setStrategies(strats);
-                      }
-                    } catch {}
-                    setExecutingStrategy(null);
+                  onExecute={(id) => {
+                    // Demo: flip local state only — no backend call in public build.
+                    setStrategies((prev) => prev.map((x) => x.id === id ? { ...x, status: "running" } : x));
                   }}
-                  onStop={async (id) => {
-                    try {
-                      await fetch(`${((import.meta.env.VITE_API_URL as string | undefined) ?? "")}/api/strategies/${id}/stop`, {
-                        method: "POST",
-                        headers: { ...(localStorage.getItem("krait_token") ? { Authorization: `Bearer ${localStorage.getItem("krait_token")}` } : {}) },
-                      });
-                      const strats = await fetchStrategies();
-                      if (strats.length > 0) setStrategies(strats);
-                    } catch {}
+                  onStop={(id) => {
+                    // Demo: flip local state only — no backend call in public build.
+                    setStrategies((prev) => prev.map((x) => x.id === id ? { ...x, status: "idle" } : x));
                   }}
                 />
               )) : (

@@ -1468,14 +1468,14 @@ function StrategyTool() {
   const [modeFilter, setModeFilter] = useState("all");
   const strategies: StrategyInfo[] = [
     { id: "S1", name: "Spot Trend Following", mode: "Crypto", description: "Buy/sell on HTF trend + ML confirmation across DEXes", status: "active", trades: 187, winRate: 61.4, avgRr: 2.4, pnl: "+$8,142" },
-    { id: "S4", name: "Perps Swing", mode: "Crypto", description: "Leveraged positions on Hyperliquid with ICT structure entries", status: "active", trades: 94, winRate: 58.5, avgRr: 2.8, pnl: "+$5,240" },
+    { id: "S4", name: "Perps Swing", mode: "Crypto", description: "Perp trading on Hyperliquid", status: "active", trades: 94, winRate: 58.5, avgRr: 2.8, pnl: "+$5,240" },
     { id: "S6", name: "News Snap Trade", mode: "Cross-Market", description: "Trade breaking news and economic events with sentiment analysis", status: "active", trades: 42, winRate: 64.3, avgRr: 1.8, pnl: "+$2,180" },
     { id: "S20", name: "Risk Rotation", mode: "Cross-Market", description: "Auto-rotate between risk-on crypto and risk-off gold based on VIX + macro", status: "active", trades: 38, winRate: 71.1, avgRr: 1.6, pnl: "+$3,420" },
     { id: "S22", name: "OB-FVG Sniper", mode: "ICT/SMC", description: "Order block + fair value gap confluence entries on forex majors", status: "active", trades: 142, winRate: 68.2, avgRr: 2.1, pnl: "+$6,840" },
     { id: "S23", name: "Breaker Reversal", mode: "ICT/SMC", description: "Breaker block reversals after liquidity sweeps with HTF alignment", status: "active", trades: 76, winRate: 65.8, avgRr: 2.3, pnl: "+$4,180" },
     { id: "S24", name: "Liquidity Sweep", mode: "ICT/SMC", description: "Trap equal highs/lows sweeps into OBs with displacement confirmation", status: "active", trades: 68, winRate: 63.2, avgRr: 2.5, pnl: "+$3,920" },
     { id: "S25", name: "Silver Bullet", mode: "ICT/SMC", description: "10:00-11:00 NY time FVG entries during high-volume window", status: "paused", trades: 31, winRate: 58.1, avgRr: 1.9, pnl: "+$1,240" },
-    { id: "S3", name: "Cross-DEX Arb", mode: "Arbitrage", description: "Exploit price differences across DEXes with CCTP bridging", status: "active", trades: 156, winRate: 82.1, avgRr: 0.8, pnl: "+$4,680" },
+    { id: "S3", name: "Cross-DEX Arb", mode: "Arbitrage", description: "Cross-DEX arbitrage across launch chains", status: "active", trades: 156, winRate: 82.1, avgRr: 0.8, pnl: "+$4,680" },
     { id: "S2", name: "APR Farming", mode: "Yield", description: "Auto-compound yield across Cetus, Turbos, Raydium pools", status: "active", trades: 0, winRate: 0, avgRr: 0, pnl: "+$2,840" },
   ];
   const modes = ["all", ...new Set(strategies.map((s) => s.mode))];
