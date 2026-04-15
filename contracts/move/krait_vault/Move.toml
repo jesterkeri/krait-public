@@ -1,0 +1,9 @@
+[package]
+name = "krait_vault"
+edition = "2024"
+authors = ["Cuttlefish"]
+
+[dependencies]
+
+[addresses]
+krait_vault = "0x0"

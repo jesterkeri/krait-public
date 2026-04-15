@@ -1,0 +1,6 @@
+{
+  "name": "@krait/contracts-anchor",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Solana vault program (Anchor)"
+}

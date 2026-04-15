@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+
+# Test / coverage
+coverage/
+
+# Turbo / misc
+.turbo/
+*.tsbuildinfo
+
+# Foundry
+cache/
+broadcast/
+
+# Anchor / Solana
+target/
+
+# Move
+**/build/
+
+# OpenZeppelin libs — re-install via `forge install`
+contracts/solidity/krait-vault/lib/

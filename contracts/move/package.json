@@ -1,0 +1,6 @@
+{
+  "name": "@krait/contracts-move",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Sui vault contracts (Move)"
+}

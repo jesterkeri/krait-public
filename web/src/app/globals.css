@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Pure monochrome — black to gray, no blue tint */
+  --bg-primary: #0a0a0a;
+  --bg-surface: #141414;
+  --bg-elevated: #1e1e1e;
+  --bg-hover: #262626;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.09);
+  --text-primary: #c8cad0;
+  --text-secondary: #6b7080;
+  --text-muted: #3e4352;
+  --accent-green: #2ecc8e;
+  --accent-red: #ef5350;
+  --accent-blue: #2962ff;
+  --accent-yellow: #e6c84e;
+  --accent-teal: #1a8a7e;
+  /* Chart candles */
+  --chart-green: #26a69a;
+  --chart-red: #ef5350;
+  /* Softness */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --panel-shadow: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+#__next {
+  height: 100%;
+}
+
+/* Headings use Bruno Ace */
+h1, h2, h3, h4, h5, h6,
+.heading {
+  font-family: "Bruno Ace", sans-serif;
+  font-weight: 400;
+}
+
+/* Invisible scrollbar — still scrollable, takes no space */
+* {
+  scrollbar-width: none; /* Firefox */
+}
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
