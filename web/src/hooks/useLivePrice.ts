@@ -19,10 +19,8 @@ export function useLivePrice(
   onTickRef.current = onTick;
 
   useEffect(() => {
-    // Connect directly to the API server for SSE — Next.js proxy buffers streaming responses
-    const apiBase = typeof window !== "undefined" && window.location.port === "3003"
-      ? "http://localhost:3000"
-      : "";
+    // Connect directly to the API server for SSE — Vite proxy buffers streaming responses
+    const apiBase = (import.meta.env.VITE_API_URL as string | undefined) ?? "";
     const url = `${apiBase}/api/price-stream?instrument=${encodeURIComponent(instrument)}`;
     const es = new EventSource(url);
     eventSourceRef.current = es;

@@ -57,7 +57,6 @@ const MAIN_NAV: NavItem[] = [
   { href: "/", label: "Dashboard", icon: IconDashboard },
   { href: "/chart", label: "Chart", icon: IconChart },
   { href: "/arbitrage", label: "Arb & Yield", icon: IconArbitrage },
-  { href: "/training", label: "Training", icon: IconTraining },
 ];
 const DATA_NAV: NavItem[] = [
   { href: "/trades", label: "Trades", icon: IconTrades },

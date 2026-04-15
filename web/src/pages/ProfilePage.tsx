@@ -19,15 +19,10 @@ interface OwsChainInfo {
 }
 
 const OWS_CHAINS: OwsChainInfo[] = [
-  { id: "evm", label: "EVM", sublabel: "Base, Monad, Arbitrum, Polygon", color: "#2962ff", address: "", enabled: false },
-  { id: "solana", label: "Solana", color: "#9945FF", address: "", enabled: false },
   { id: "sui", label: "Sui", color: "#06b6d4", address: "", enabled: false },
-  { id: "cosmos", label: "Cosmos", color: "#6f7390", address: "", enabled: false },
-  { id: "tron", label: "Tron", color: "#ef0027", address: "", enabled: false },
-  { id: "ton", label: "TON", color: "#0098ea", address: "", enabled: false },
-  { id: "xrpl", label: "XRPL", color: "#23292f", address: "", enabled: false },
-  { id: "bitcoin", label: "Bitcoin", color: "#f7931a", address: "", enabled: false },
-  { id: "filecoin", label: "Filecoin", color: "#0090ff", address: "", enabled: false },
+  { id: "base", label: "Base", color: "#2962ff", address: "", enabled: false },
+  { id: "solana", label: "Solana", color: "#9945FF", address: "", enabled: false },
+  { id: "monad", label: "Monad", color: "#6f7390", address: "", enabled: false },
 ];
 
 function truncateAddress(addr: string): string {
@@ -89,9 +84,6 @@ function OwsWalletPanel() {
   const [walletCreated, setWalletCreated] = useState(false);
   const [creating, setCreating] = useState(false);
   const [walletError, setWalletError] = useState<string | null>(null);
-  const [mnemonic, setMnemonic] = useState<string | null>(null);
-  const [mnemonicSaved, setMnemonicSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   // Check if wallet already exists on mount
   useEffect(() => {
@@ -124,10 +116,6 @@ function OwsWalletPanel() {
           id: c.id, label: c.label, sublabel: c.sublabel, color: c.color,
           address: c.address ?? "", enabled: c.connected ?? false,
         })));
-        // Show mnemonic backup modal (returned only on first creation)
-        if (data.mnemonic) {
-          setMnemonic(data.mnemonic);
-        }
         setWalletCreated(true);
       }
     } catch (err) {
@@ -135,20 +123,6 @@ function OwsWalletPanel() {
     } finally {
       setCreating(false);
     }
-  };
-
-  const handleCopyMnemonic = () => {
-    if (mnemonic) {
-      navigator.clipboard.writeText(mnemonic);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const handleDismissMnemonic = () => {
-    setMnemonic(null);
-    setMnemonicSaved(false);
-    setCopied(false);
   };
 
   const toggleChain = (id: string) => {
@@ -168,7 +142,7 @@ function OwsWalletPanel() {
         <div className="flex flex-col items-center gap-3" style={{ padding: "20px 0" }}>
           <div style={{ padding: "12px 16px", background: "var(--bg-elevated)", borderRadius: "var(--radius-sm)", maxWidth: 320, textAlign: "center" }}>
             <span className={B} style={{ color: "var(--text-secondary)", fontSize: 11, lineHeight: 1.5 }}>
-              Create your OWS wallet to derive addresses across all 10 supported chains. One seed, all chains — no raw keys exposed.
+              Provision a non-custodial wallet with addresses on Krait&apos;s four launch chains. No raw keys exposed.
             </span>
           </div>
           {walletError && (
@@ -278,97 +252,6 @@ function OwsWalletPanel() {
         </>
       )}
 
-      {/* Mnemonic Backup Modal */}
-      {mnemonic && (
-        <div
-          style={{
-            position: "fixed", inset: 0, zIndex: 9999,
-            background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)",
-            display: "flex", alignItems: "center", justifyContent: "center",
-            padding: 24,
-          }}
-          onClick={(e) => e.target === e.currentTarget && mnemonicSaved && handleDismissMnemonic()}
-        >
-          <div
-            style={{
-              background: "#141414", border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: 12, padding: "28px 24px", maxWidth: 480, width: "100%",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-              <span className="heading" style={{ fontSize: 15, color: "#c8cad0", fontWeight: 600 }}>
-                Recovery Phrase
-              </span>
-            </div>
-            <p style={{ fontSize: 11, color: "#6b7080", marginBottom: 16, lineHeight: 1.5 }}>
-              Write down these 24 words in order. This is the ONLY way to recover your wallet.
-              Never share it with anyone.
-            </p>
-
-            {/* Word grid */}
-            <div
-              style={{
-                display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6,
-                padding: 16, background: "rgba(10,10,10,0.6)",
-                border: "1px solid rgba(255,255,255,0.06)", borderRadius: 8,
-                marginBottom: 16,
-              }}
-            >
-              {mnemonic.split(" ").map((word, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 0" }}>
-                  <span style={{ fontSize: 9, color: "#3e4352", width: 16, textAlign: "right" }}>{i + 1}</span>
-                  <span style={{ fontSize: 12, color: "#c8cad0", fontFamily: "monospace" }}>{word}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Copy button */}
-            <button
-              onClick={handleCopyMnemonic}
-              style={{
-                width: "100%", padding: "8px 0", marginBottom: 12,
-                background: "transparent", border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 8, color: "#c8cad0", fontSize: 11, cursor: "pointer",
-              }}
-            >
-              {copied ? "Copied to clipboard" : "Copy to clipboard"}
-            </button>
-
-            {/* Confirmation checkbox */}
-            <label style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 16, cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={mnemonicSaved}
-                onChange={(e) => setMnemonicSaved(e.target.checked)}
-                style={{ marginTop: 2, accentColor: "#c8cad0" }}
-              />
-              <span style={{ fontSize: 11, color: "#6b7080", lineHeight: 1.4 }}>
-                I have saved my recovery phrase in a safe place. I understand it will not be shown again.
-              </span>
-            </label>
-
-            {/* Dismiss button */}
-            <button
-              onClick={handleDismissMnemonic}
-              disabled={!mnemonicSaved}
-              style={{
-                width: "100%", padding: "10px 0", borderRadius: 8,
-                background: mnemonicSaved ? "#c8cad0" : "rgba(200,202,208,0.15)",
-                color: mnemonicSaved ? "#0a0a0a" : "#6b7080",
-                border: "none", fontSize: 13, fontWeight: 600,
-                cursor: mnemonicSaved ? "pointer" : "not-allowed",
-              }}
-            >
-              I've backed up my phrase
-            </button>
-          </div>
-        </div>
-      )}
     </Panel>
   );
 }

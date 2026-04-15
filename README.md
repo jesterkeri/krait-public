@@ -8,7 +8,7 @@ Krait reads charts, reasons through setups, executes trades across multiple chai
 
 ## What's in this repo
 
-This is a public preview of Krait's frontend terminal and non-custodial vault contracts. The trading engine, strategy library, agent reasoning, and private infrastructure live in a separate repo.
+This repo shows the parts of Krait that are safe to open-source:
 
 - `web/` — trading terminal UI (Vite + React 19 + Tailwind + lightweight-charts)
 - `contracts/` — non-custodial vault contracts on three ecosystems:
@@ -16,13 +16,22 @@ This is a public preview of Krait's frontend terminal and non-custodial vault co
   - `contracts/solidity/` — Base + Monad (Solidity / Foundry)
   - `contracts/anchor/` — Solana (Anchor / Rust)
 
+The trading engine, strategy library, agent reasoning, memory architecture, execution routing, and production infrastructure live in a separate private repo.
+
 ## Vault architecture
 
-Every vault follows the same non-custodial pattern:
+Every vault follows the same non-custodial pattern across all three ecosystems:
 
-- **Owner** deposits, withdraws, pauses, and sets risk config.
-- **Trader** is the AI agent — can only open and close trades, never withdraw.
-- On-chain risk checks enforce max trade size, daily loss limit, and drawdown halt. These cannot be bypassed, even by the agent.
+- **Owner** — deposits, withdraws, pauses, sets risk config and trader address.
+- **Trader** — the AI agent's KMS-managed key. Can only open and close trades. Cannot withdraw.
+
+On-chain risk enforcement inside `takeForTrade`:
+
+- **Max trade size** — `amount ≤ vaultBalance × maxTradeBps / 10_000`
+- **Drawdown halt** — `(peakBalance − currentBalance) / peakBalance < drawdownHaltBps / 10_000`
+- **Daily loss limit** — `dailyLossAccumulated < peakBalance × dailyLossLimitBps / 10_000`
+
+These cannot be bypassed, even by the agent.
 
 ## Running the web terminal
 
@@ -34,26 +43,15 @@ pnpm dev
 
 Open http://localhost:3003
 
+**Note:** the web terminal is a client for Krait's backend. Running it standalone shows the UI but most data calls (candles, trades, wallet, agent state) require a Krait API server, which is not part of this repo. For an end-to-end view of the product, use the live demo at [krait-two.vercel.app](https://krait-two.vercel.app).
+
 ## Building the contracts
 
-**Sui (Move):**
-```bash
-cd contracts/move/krait_vault
-sui move test
-```
+Each ecosystem has its own README with build/test commands:
 
-**Base / Monad (Solidity):**
-```bash
-cd contracts/solidity/krait-vault
-forge install   # re-adds OpenZeppelin dependencies
-forge test
-```
-
-**Solana (Anchor):**
-```bash
-cd contracts/anchor/krait-vault
-anchor test
-```
+- **Sui:** [`contracts/move/README.md`](contracts/move/README.md)
+- **Base / Monad:** [`contracts/solidity/krait-vault/README.md`](contracts/solidity/krait-vault/README.md)
+- **Solana:** [`contracts/anchor/README.md`](contracts/anchor/README.md)
 
 ## License
 

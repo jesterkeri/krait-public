@@ -2,8 +2,9 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "@/providers/AuthProvider";
 import { Link, useNavigate } from "react-router-dom";
+import { API_ORIGIN } from "@/lib/api";
 
-const CHAIN_NAMES = ["Sui", "Solana", "Base", "Monad", "Cosmos", "Tron", "TON", "XRPL", "Bitcoin", "Filecoin"];
+const CHAIN_NAMES = ["Sui", "Base", "Solana", "Monad"];
 
 function Eye() {
   return (
@@ -227,7 +228,7 @@ export default function LoginPage() {
         </div>
 
         <a
-          href="http://localhost:3000/api/auth/google"
+          href={`${API_ORIGIN}/api/auth/google`}
           className="w-full mt-4 py-2.5 rounded-lg"
           style={{
             background: "transparent", border: "1px solid rgba(255,255,255,0.08)",
@@ -255,7 +256,7 @@ export default function LoginPage() {
         {/* Chain strip */}
         <div className="mt-12 text-center">
           <p style={{ fontSize: 9, color: "#3e4352", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 10 }}>
-            10 chains supported
+            Launch chains
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             {CHAIN_NAMES.map((c) => (

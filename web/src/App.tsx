@@ -15,7 +15,6 @@ const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
 const JobsPage = lazy(() => import("@/pages/JobsPage"));
 const DailySummaryPage = lazy(() => import("@/pages/DailySummaryPage"));
 const NewsPage = lazy(() => import("@/pages/NewsPage"));
-const TrainingPage = lazy(() => import("@/pages/TrainingPage"));
 const ArbitragePage = lazy(() => import("@/pages/ArbitragePage"));
 const LeaderboardPage = lazy(() => import("@/pages/LeaderboardPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
@@ -69,7 +68,6 @@ export function App() {
                 <Route path="/jobs" element={<JobsPage />} />
                 <Route path="/daily-summary" element={<DailySummaryPage />} />
                 <Route path="/news" element={<NewsPage />} />
-                <Route path="/training" element={<TrainingPage />} />
                 <Route path="/leaderboard" element={<LeaderboardPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
               </Routes>

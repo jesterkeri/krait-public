@@ -157,14 +157,12 @@ export function AiChat({ open, onClose, width, onWidthChange, agentRunning = tru
         <div className="flex items-center gap-3" style={{ padding: "6px 10px", background: "rgba(255,255,255,0.02)", borderRadius: 6, border: "1px solid rgba(255,255,255,0.04)" }}>
           <div className="flex items-center gap-1.5">
             <div style={{ width: 5, height: 5, borderRadius: "50%", background: agentRunning ? "#22c55e" : "#ef4444", boxShadow: agentRunning ? "0 0 4px #22c55e" : "none" }} />
-            <span style={{ fontSize: 9, color: "#6b7080" }}>{agentRunning ? "13 chains" : "stopped"}</span>
+            <span style={{ fontSize: 9, color: "#6b7080" }}>{agentRunning ? "active" : "stopped"}</span>
           </div>
           {agentRunning && (
             <>
               <div style={{ width: 1, height: 10, background: "rgba(255,255,255,0.06)" }} />
-              <span style={{ fontSize: 9, color: "#6b7080" }}>24 DEXes</span>
-              <div style={{ width: 1, height: 10, background: "rgba(255,255,255,0.06)" }} />
-              <span style={{ fontSize: 9, color: "#6b7080" }}>229 perps</span>
+              <span style={{ fontSize: 9, color: "#6b7080" }}>FX + crypto</span>
               <div style={{ width: 1, height: 10, background: "rgba(255,255,255,0.06)" }} />
               <span style={{ fontSize: 9, color: "#6b7080", animation: "pulse 2s ease-in-out infinite" }}>scanning</span>
             </>

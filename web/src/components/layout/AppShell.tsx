@@ -31,7 +31,7 @@ export function AppShell({ children }: AppShellProps) {
     {
       id: "welcome",
       role: "ai" as const,
-      content: "I'm your autonomous trading agent. I scan 13 chains, 24+ DEXes, and 229 perp markets continuously.\n\nI can analyze opportunities, execute trades, manage yield positions, and optimize your cross-chain portfolio.",
+      content: "I'm your autonomous trading agent. I help you analyze markets, execute trades, and manage positions across forex and crypto.",
       timestamp: Date.now(),
       suggestions: ["Scan for opportunities", "Portfolio overview", "Market analysis", "What can you do?"],
     },

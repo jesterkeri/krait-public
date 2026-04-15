@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "@/providers/AuthProvider";
 import { Link, useNavigate } from "react-router-dom";
+import { API_ORIGIN } from "@/lib/api";
 
 function Eye() {
   return (
@@ -23,19 +24,19 @@ function EyeOff() {
 }
 
 const STATS = [
-  { value: "10", label: "Chains" },
-  { value: "20+", label: "DEXes" },
-  { value: "229", label: "Perps" },
-  { value: "<8s", label: "Bridge" },
+  { value: "4", label: "Chains" },
+  { value: "FX+Crypto", label: "Markets" },
+  { value: "24/7", label: "Agent" },
+  { value: "Non-custodial", label: "Vaults" },
 ];
 
 const FEATURES = [
-  "Cross-chain arbitrage across all OWS chains",
-  "Live yield farming via DeFi Llama",
-  "Perp funding capture on Hyperliquid",
-  "AI multi-step strategies with auto-execution",
-  "OWS unified wallet — one seed, all chains",
-  "Zero-fee USDC bridging via Circle CCTP",
+  "Cross-chain arbitrage on Sui, Base, Solana",
+  "On-chain FX via Mento on Monad",
+  "Perps on Hyperliquid",
+  "AI reasoning over charts, news, and past outcomes",
+  "Non-custodial vaults — you own your funds",
+  "Zero-fee USDC movement via Circle CCTP",
 ];
 
 export default function RegisterPage() {
@@ -197,7 +198,7 @@ export default function RegisterPage() {
             Create your account
           </h2>
           <p style={{ fontSize: 12, color: "#3e4352", marginBottom: 28 }}>
-            Start trading across 10 chains in under a minute.
+            Start trading forex and crypto in under a minute.
           </p>
 
           {error && (
@@ -298,7 +299,7 @@ export default function RegisterPage() {
           {/* Social sign-in */}
           <div style={{ display: "flex", gap: 10 }}>
             <a
-              href="http://localhost:3000/api/auth/google"
+              href={`${API_ORIGIN}/api/auth/google`}
               style={{
                 flex: 1, padding: "10px 0", borderRadius: 8,
                 background: "transparent", border: "1px solid rgba(255,255,255,0.08)",

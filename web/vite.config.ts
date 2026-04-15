@@ -6,8 +6,8 @@ import path from "path";
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   define: {
-    ...(mode === "production"
-      ? { "import.meta.env.VITE_API_URL": JSON.stringify(process.env.VITE_API_URL || "https://krait-production.up.railway.app") }
+    ...(mode === "production" && process.env.VITE_API_URL
+      ? { "import.meta.env.VITE_API_URL": JSON.stringify(process.env.VITE_API_URL) }
       : {}),
   },
   resolve: {

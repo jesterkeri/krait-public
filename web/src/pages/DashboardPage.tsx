@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { authHeaders } from "@/lib/api";
-import { WalletWizard } from "@/components/wallet/WalletWizard";
 import { Panel } from "@/components/ui/Panel";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StatCard } from "@/components/ui/StatCard";
@@ -138,9 +137,6 @@ export default function DashboardPage() {
   const [withdrawAmt, setWithdrawAmt] = useState("");
   const [chainSyncing, setChainSyncing] = useState<string | null>(null);
   const [withdrawing, setWithdrawing] = useState(false);
-  const [walletMnemonic, setWalletMnemonic] = useState<string | null>(null);
-  const [mnemonicConfirmed, setMnemonicConfirmed] = useState(false);
-  const [showWalletWizard, setShowWalletWizard] = useState(false);
   const [enabledChains, setEnabledChains] = useState<Record<string, boolean>>(() => {
     const saved = localStorage.getItem("krait-enabled-chains");
     return saved ? JSON.parse(saved) : {};
@@ -385,11 +381,11 @@ export default function DashboardPage() {
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3e4352" strokeWidth="1.2"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 6V4a2 2 0 012-2h8a2 2 0 012 2v2" /></svg>
                 <div style={{ textAlign: "center" }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: "#c8cad0", marginBottom: 4 }}>No Crypto Wallet Connected</div>
-                  <div style={{ fontSize: 11, color: "#3e4352", maxWidth: 280 }}>Create a new OWS wallet or import an existing one to start trading across 13 chains.</div>
+                  <div style={{ fontSize: 11, color: "#3e4352", maxWidth: 280 }}>Sign in to provision a non-custodial wallet on your launch chains.</div>
                 </div>
                 <button
-                  onClick={() => setShowWalletWizard(true)}
-                  style={{ padding: "9px 28px", borderRadius: 6, background: "#c8cad0", color: "#0a0a0a", border: "none", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  disabled
+                  style={{ padding: "9px 28px", borderRadius: 6, background: "rgba(200,202,208,0.15)", color: "#6b7080", border: "none", fontSize: 12, fontWeight: 600, cursor: "not-allowed" }}
                 >
                   Connect Wallet
                 </button>
@@ -431,7 +427,7 @@ export default function DashboardPage() {
                     {showChainManager ? "Done" : "Manage"}
                   </button>
                   <button
-                    onClick={() => { if (window.confirm("Disconnect OWS wallet? Your recovery phrase is the only way to reconnect.")) { setCryptoChainData([]); setWalletAddresses({}); } }}
+                    onClick={() => { if (window.confirm("Disconnect wallet?")) { setCryptoChainData([]); setWalletAddresses({}); } }}
                     style={{ fontSize: 10, padding: "5px 10px", color: "#ef4444", background: "rgba(239,68,68,0.03)", border: "1px solid rgba(239,68,68,0.08)", borderRadius: 4, cursor: "pointer" }}
                   >
                     Disconnect
@@ -712,39 +708,11 @@ export default function DashboardPage() {
           <div className="p-3.5">
             <div className="flex flex-col gap-2">
               <button
-                onClick={async () => {
-                  try {
-                    if (agent.running) {
-                      // Stop via real agent bridge
-                      await fetch("/api/agent/stop", { method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() }, body: JSON.stringify({}) });
-                      // Also flip the account state
-                      await fetch("/api/agent/toggle", { method: "POST", headers: { ...authHeaders() } });
-                      setAgent((prev) => ({ ...prev, running: false }));
-                      setAiSystems((prev) => prev.map((s) => ({ ...s, status: "offline", lastResponse: "—" })));
-                    } else {
-                      // Start via real agent bridge with defaults
-                      const res = await fetch("/api/agent/start", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json", ...authHeaders() },
-                        body: JSON.stringify({
-                          enabledChains: ["sui", "solana", "base", "monad"],
-                          enabledModes: ["spot", "arbitrage", "apr_farming", "perps"],
-                          agentMode: "autopilot",
-                          risk: { maxTradePercent: 3, dailyLossLimit: 5, drawdownHalt: 10, maxOpenPositions: 5 },
-                        }),
-                      });
-                      const data = await res.json();
-                      // Flip account state
-                      await fetch("/api/agent/toggle", { method: "POST", headers: { ...authHeaders() } });
-                      setAgent((prev) => ({ ...prev, running: true, mode: "Autopilot" }));
-                      if (data.warnings?.length) console.warn("[agent] Start warnings:", data.warnings);
-                    }
-                  } catch (err) { console.error("[agent]", err); }
-                }}
-                className={`w-full py-2 ${L} font-bold cursor-pointer`}
-                style={{ background: "var(--bg-elevated)", color: agent.running ? "#ef4444" : "#22c55e", border: `1px solid ${agent.running ? "rgba(239,68,68,0.15)" : "rgba(34,197,94,0.15)"}`, borderRadius: "var(--radius-sm)" }}
+                disabled
+                className={`w-full py-2 ${L} font-bold`}
+                style={{ background: "var(--bg-elevated)", color: "#6b7080", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "var(--radius-sm)", cursor: "not-allowed" }}
               >
-                {agent.running ? "Stop Agent" : "Start Agent"}
+                Start Agent
               </button>
             </div>
           </div>
@@ -775,53 +743,6 @@ export default function DashboardPage() {
           </div>
         </Panel>
       </div>
-      {/* Wallet Setup Wizard */}
-      {showWalletWizard && (
-        <WalletWizard
-          onClose={() => setShowWalletWizard(false)}
-          onComplete={(data) => {
-            setShowWalletWizard(false);
-            if (data.chains?.length) {
-              const mapped: ChainData[] = data.chains.map((c: any) => ({
-                chain: c.label ?? c.id, balance: `$${(c.totalUsd ?? 0).toLocaleString()}`, assets: [],
-              }));
-              setCryptoChainData(mapped);
-              setWalletAddresses(data.addresses);
-            }
-          }}
-        />
-      )}
-
-      {/* Mnemonic Backup Modal (legacy — kept for ProfilePage flow) */}
-      {walletMnemonic && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 9999, background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
-          <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "28px 24px", maxWidth: 480, width: "100%" }}>
-            <div className="flex items-center gap-2" style={{ marginBottom: 4 }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
-              <span style={{ fontSize: 15, color: "#c8cad0", fontWeight: 600 }}>Recovery Phrase</span>
-            </div>
-            <p style={{ fontSize: 11, color: "#6b7080", marginBottom: 16, lineHeight: 1.5 }}>Write down these 24 words in order. This is the ONLY way to recover your wallet. Never share it.</p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, padding: 16, background: "rgba(10,10,10,0.6)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 8, marginBottom: 16 }}>
-              {walletMnemonic.split(" ").map((word, i) => (
-                <div key={i} className="flex items-center gap-1.5" style={{ padding: "4px 0" }}>
-                  <span style={{ fontSize: 9, color: "#3e4352", width: 16, textAlign: "right" }}>{i + 1}</span>
-                  <span style={{ fontSize: 12, color: "#c8cad0", fontFamily: "monospace" }}>{word}</span>
-                </div>
-              ))}
-            </div>
-            <button onClick={() => { navigator.clipboard.writeText(walletMnemonic); }} style={{ width: "100%", padding: "8px 0", marginBottom: 12, background: "transparent", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 8, color: "#c8cad0", fontSize: 11, cursor: "pointer" }}>
-              Copy to clipboard
-            </button>
-            <label className="flex items-start gap-2" style={{ marginBottom: 16, cursor: "pointer" }}>
-              <input type="checkbox" checked={mnemonicConfirmed} onChange={(e) => setMnemonicConfirmed(e.target.checked)} style={{ marginTop: 2, accentColor: "#c8cad0" }} />
-              <span style={{ fontSize: 11, color: "#6b7080", lineHeight: 1.4 }}>I have saved my recovery phrase in a safe place.</span>
-            </label>
-            <button onClick={() => { setWalletMnemonic(null); setMnemonicConfirmed(false); }} disabled={!mnemonicConfirmed} style={{ width: "100%", padding: "10px 0", borderRadius: 8, background: mnemonicConfirmed ? "#c8cad0" : "rgba(200,202,208,0.15)", color: mnemonicConfirmed ? "#0a0a0a" : "#6b7080", border: "none", fontSize: 13, fontWeight: 600, cursor: mnemonicConfirmed ? "pointer" : "not-allowed" }}>
-              I've backed up my phrase
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

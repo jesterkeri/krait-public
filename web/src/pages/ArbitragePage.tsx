@@ -1313,7 +1313,7 @@ export default function ArbitragePage() {
                   onExecute={async (id) => {
                     setExecutingStrategy(id);
                     try {
-                      const res = await fetch(`${(window as any).__API_BASE ?? "http://localhost:3000"}/api/strategies/${id}/start`, {
+                      const res = await fetch(`${((import.meta.env.VITE_API_URL as string | undefined) ?? "")}/api/strategies/${id}/start`, {
                         method: "POST",
                         headers: { ...(localStorage.getItem("krait_token") ? { Authorization: `Bearer ${localStorage.getItem("krait_token")}` } : {}) },
                       });
@@ -1326,7 +1326,7 @@ export default function ArbitragePage() {
                   }}
                   onStop={async (id) => {
                     try {
-                      await fetch(`${(window as any).__API_BASE ?? "http://localhost:3000"}/api/strategies/${id}/stop`, {
+                      await fetch(`${((import.meta.env.VITE_API_URL as string | undefined) ?? "")}/api/strategies/${id}/stop`, {
                         method: "POST",
                         headers: { ...(localStorage.getItem("krait_token") ? { Authorization: `Bearer ${localStorage.getItem("krait_token")}` } : {}) },
                       });

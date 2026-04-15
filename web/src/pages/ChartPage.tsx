@@ -2,7 +2,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import type { IChartApi, ISeriesApi } from "lightweight-charts";
 import { CandlestickChart } from "@/components/chart/CandlestickChart";
-import { AnnotationOverlay } from "@/components/chart/AnnotationOverlay";
 import { InstrumentSelector } from "@/components/chart/InstrumentSelector";
 import { TimeframeSelector } from "@/components/chart/TimeframeSelector";
 import { useLivePrice } from "@/hooks/useLivePrice";
@@ -556,11 +555,7 @@ export default function ChartPage() {
                   candles={candles} instrument={instrument} timeframe={timeframe}
                   livePrice={livePrice} onChartReady={handleChartReady} onRequestMoreData={handleRequestMoreData}
                 />
-                <AnnotationOverlay
-                  chart={chartApiRef.current} series={seriesApiRef.current}
-                  analysis={analysis} candles={candles} setups={[]}
-                />
-                <DrawingCanvas
+<DrawingCanvas
                   chart={chartApiRef.current} series={seriesApiRef.current}
                   drawings={drawingState.drawings} activeTool={drawingState.activeTool}
                   activeColor={drawingState.activeColor} selectedId={drawingState.selectedId}

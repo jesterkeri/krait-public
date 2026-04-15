@@ -1,66 +1,38 @@
-## Foundry
+# Krait Vault — Base / Monad
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Non-custodial UUPS-upgradeable vault written in Solidity, deployed via Foundry. Runs on Base and Monad.
 
-Foundry consists of:
+The factory (`KraitVaultFactory`) deploys a proxy per user per token. The owner deposits and withdraws; the trader address (the AI agent) can only call `takeForTrade` and `returnTradeProceeds`. Risk config (max trade size, daily loss limit, drawdown halt) is enforced on-chain. Timelock is configurable per vault; emergency withdraw is gated by a 7-day cooldown.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Prerequisites
 
-## Documentation
+- Foundry (`curl -L https://foundry.paradigm.xyz | bash && foundryup`)
 
-https://book.getfoundry.sh/
+## Install dependencies
 
-## Usage
-
-### Build
-
-```shell
-$ forge build
+```bash
+forge install
 ```
 
-### Test
+This pulls OpenZeppelin upgradeable contracts, forge-std, and openzeppelin-foundry-upgrades.
 
-```shell
-$ forge test
+## Build
+
+```bash
+forge build
 ```
 
-### Format
+## Test
 
-```shell
-$ forge fmt
+```bash
+forge test
 ```
 
-### Gas Snapshots
+Expected: 54 passing tests covering deposit, trade lifecycle, risk enforcement, timelock, whitelist, and UUPS upgrade behavior.
 
-```shell
-$ forge snapshot
-```
+## Layout
 
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+- `src/KraitVault.sol` — vault implementation
+- `src/KraitVaultFactory.sol` — factory that deploys vault proxies
+- `test/` — forge tests
+- `script/` — deployment scripts (require `$DEPLOYER_PRIVATE_KEY` env var)
